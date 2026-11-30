@@ -482,5 +482,27 @@
     </div>
   </footer>
 
+  <!-- Keep a linked section (e.g. services.html#shockwave) in place while late styles and fonts shift the page -->
+  <script>
+    (function () {
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (!target || (nav && nav.type !== 'navigate') || !window.ResizeObserver) return;
+      var stopOn = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange'];
+      var done = false;
+      var align = function () { if (!done) target.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+      var watcher = new ResizeObserver(align);
+      var stop = function () {
+        done = true;
+        watcher.disconnect();
+        stopOn.forEach(function (e) { window.removeEventListener(e, stop); });
+      };
+      stopOn.forEach(function (e) { window.addEventListener(e, stop, { passive: true }); });
+      align();
+      watcher.observe(document.body);
+      window.addEventListener('load', function () { align(); setTimeout(stop, 2500); });
+    })();
+  </script>
+
 </body>
 </html>
