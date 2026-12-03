@@ -1,20 +1,42 @@
 /**
- * Ridgepoint provider referral mailer (Google Apps Script web app).
+ * Ridgepoint website form mailer (Google Apps Script web app).
  *
- * Receives the referral form on for-providers.html and emails it to the
- * clinical team. Nothing is written to Drive or Sheets, and patient details are
+ * Receives the website's patient-facing forms (provider referral, MVA attorney
+ * referral, appointment request) and emails each one to the clinic team. Nothing is written to Drive or Sheets, and patient details are
  * never logged. Runs under Ridgepoint's Google Workspace account (covered by
  * the Workspace BAA).
  *
  * Setup: see README.md in this folder.
  */
 
-// Who receives referrals. Use @ridgepointmed.com Workspace addresses only.
+// Who receives each form. Use @ridgepointmed.com Workspace addresses only
+// (comma-separated for more than one).
 var RECIPIENTS = 'nursing@ridgepointmed.com';
+var APPOINTMENT_RECIPIENTS = 'nursing@ridgepointmed.com, info@ridgepointmed.com';
 
 // Each form type: email subject prefix, sections/fields, and required fields.
-// The website form sends form_type ("attorney"); anything else is a provider referral.
+// The website form sends form_type ("attorney" or "appointment"); anything else
+// is a provider referral.
 var FORMS = {
+  appointment: {
+    subject: 'New Appointment Request',
+    to: APPOINTMENT_RECIPIENTS,
+    sender: 'Ridgepoint Website',
+    sections: [
+      ['PATIENT', [
+        ['patient_name', 'Name'],
+        ['patient_email', 'Email'],
+        ['patient_phone', 'Phone'],
+      ]],
+      ['REQUEST', [
+        ['reason', 'Reason for Visit'],
+        ['referred', 'Referred by a Provider?'],
+        ['message', 'Message'],
+      ]],
+    ],
+    required: ['patient_first_name', 'patient_last_name', 'patient_email'],
+    replyTo: 'patient_email',
+  },
   provider: {
     subject: 'New Referral',
     sections: [
@@ -102,6 +124,7 @@ function doPost(e) {
 
     p.patient_name = p.patient_first_name + ' ' + p.patient_last_name;
     p.patient_dob = formatDob_(p.patient_dob);
+    if (p.referred) p.referred = p.referred === 'yes' ? 'Yes' : 'No — self-referral';
     if (p.accident_date) p.accident_date = formatDob_(p.accident_date);
 
     var text = [], html = [];
@@ -120,11 +143,11 @@ function doPost(e) {
     });
 
     var mail = {
-      to: RECIPIENTS,
+      to: form.to || RECIPIENTS,
       subject: form.subject + ' – ' + p.patient_name,
       body: text.join('\n'),
       htmlBody: '<div style="max-width:600px;">' + html.join('') + '</div>',
-      name: 'Ridgepoint Referrals',
+      name: form.sender || 'Ridgepoint Referrals',
     };
     if (p[form.replyTo]) mail.replyTo = p[form.replyTo];
     MailApp.sendEmail(mail);
@@ -132,7 +155,7 @@ function doPost(e) {
     return json_({ ok: true });
   } catch (err) {
     // Log only the error type, never the submitted data.
-    console.error('Referral mailer failed: ' + (err && err.name));
+    console.error('Form mailer failed: ' + (err && err.name));
     return json_({ ok: false, error: 'server_error' });
   }
 }
@@ -143,10 +166,10 @@ function cleanParams_(raw) {
     out[k] = String(raw[k] || '').trim().slice(0, 3000);
   });
   // Keep header-type fields single-line.
-  ['provider_email', 'firm_email', 'patient_first_name', 'patient_last_name'].forEach(function (k) {
+  ['provider_email', 'firm_email', 'patient_email', 'patient_first_name', 'patient_last_name'].forEach(function (k) {
     if (out[k]) out[k] = out[k].replace(/[\r\n]+/g, ' ');
   });
-  ['provider_email', 'firm_email'].forEach(function (k) {
+  ['provider_email', 'firm_email', 'patient_email'].forEach(function (k) {
     if (out[k] && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(out[k])) out[k] = '';
   });
   return out;
@@ -187,5 +210,13 @@ function sendTestReferral() {
     patient_first_name: 'Test', patient_last_name: 'Patient', patient_dob: '1980-01-02',
     patient_phone: '(509) 555-0199', payment: 'Insurance', referral_type: 'MSK Pain / Injury Evaluation',
     reason: 'TEST ONLY — please ignore.', prior_imaging: 'Yes', imaging_details: 'MRI right knee, 10/15/2026',
+  } });
+}
+
+function sendTestAppointment() {
+  doPost({ parameter: {
+    form_type: 'appointment', patient_first_name: 'Test', patient_last_name: 'Patient',
+    patient_email: 'test@example.com', patient_phone: '(509) 555-0199',
+    reason: 'Pain / Injury', referred: 'no', message: 'TEST ONLY — please ignore.',
   } });
 }
