@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coloring Pages | Ridgepoint Performance Medicine</title>
+  <meta name="description" content="Free printable coloring pages of the Ridgepoint Performance Medicine team in Spokane, WA." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png" />
+  <meta name="theme-color" content="#3B4A2F" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ridgepoint Performance Medicine" />
+  <meta property="og:title" content="Coloring Pages — Ridgepoint Performance Medicine" />
+  <meta property="og:description" content="Free printable coloring pages of the Ridgepoint Performance Medicine team in Spokane, WA." />
+  <meta property="og:url" content="https://ridgepoint-web.vercel.app/coloring-pages.html" />
+  <meta property="og:image" content="https://ridgepoint-web.vercel.app/images/og-lobby.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ridgepoint Performance Medicine reception and lobby in Spokane, WA" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Coloring Pages — Ridgepoint Performance Medicine" />
+  <meta name="twitter:description" content="Free printable coloring pages of the Ridgepoint Performance Medicine team in Spokane, WA." />
+  <meta name="twitter:image" content="https://ridgepoint-web.vercel.app/images/og-lobby.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { rp: { primary:'#3B4A2F', forest:'#3B4A2F', sage:'#C8A060', walnut:'#5C3A1E', hardware:'#B5935A', warm:'#F6F6F3', stone:'#E6E7E2', charcoal:'#222222' } },
+          fontFamily: { raleway:['Raleway','sans-serif'], inter:['Inter','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background-color: #F6F6F3; color: #222222; -webkit-font-smoothing: antialiased; }
+    h1,h2,h3,h4 { font-family: 'Raleway', sans-serif; }
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: flex; }
+    .dot-grid { background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px); background-size: 28px 28px; }
+    .nav-link { font-size: 0.8125rem; color: rgba(34,34,34,0.52); letter-spacing: 0.04em; transition: color 0.2s; }
+    .nav-link:hover { color: #3B4A2F; }
+    details summary { cursor: pointer; list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform 0.2s; }
+    .reveal-pricing .pr-ico::before { content: "+"; }
+    .reveal-pricing[open] .pr-ico::before { content: "\2013"; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 right-0 z-50 border-b"
+       style="background: rgba(246,246,243,0.97); backdrop-filter: blur(8px); border-color: #E6E7E2;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex-shrink-0 select-none">
+        <img src="Ridgepoint_LogoFILES/Ridgepoint_GREEN/Ridgepoint_logoGREEN.png" alt="Ridgepoint Performance Medicine" style="height:60px; width:auto; display:block; object-fit:contain;" />
+      </a>
+      <div class="hidden md:flex items-center gap-7">
+        <a href="services.html"       class="nav-link">Services</a>
+        <a href="why-ridgepoint.html" class="nav-link">Why Ridgepoint</a>
+        <a href="for-providers.html"  class="nav-link">For Providers</a>
+        <a href="for-patients.html"   class="nav-link">For Patients</a>
+        <a href="team.html"           class="nav-link">Our Team</a>
+        <a href="index.html#contact" class="bg-rp-primary text-white text-xs font-bold font-raleway tracking-[0.18em] uppercase px-6 py-2.5 hover:bg-rp-forest transition-colors duration-200">Request Appointment</a>
+      </div>
+      <button onclick="document.getElementById('mobile-menu').classList.toggle('open')" class="md:hidden p-2 text-rp-charcoal">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden flex-col border-t" style="background:#F6F6F3; border-color:#E6E7E2;">
+      <a href="services.html"       class="px-6 py-3.5 text-sm text-rp-charcoal border-b border-rp-stone">Services</a>
+      <a href="why-ridgepoint.html" class="px-6 py-3.5 text-sm text-rp-charcoal border-b border-rp-stone">Why Ridgepoint</a>
+      <a href="for-providers.html"  class="px-6 py-3.5 text-sm text-rp-charcoal border-b border-rp-stone">For Providers</a>
+      <a href="for-patients.html"   class="px-6 py-3.5 text-sm border-b text-rp-charcoal border-rp-stone">For Patients</a>
+      <a href="team.html"           class="px-6 py-3.5 text-sm text-rp-charcoal border-b border-rp-stone">Our Team</a>
+      <div class="px-6 py-4"><a href="index.html#contact" class="block bg-rp-primary text-white text-xs font-bold font-raleway tracking-[0.18em] uppercase px-6 py-3 text-center">Request Appointment</a></div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="relative dot-grid pt-36 pb-20 overflow-hidden" style="background-color:#3B4A2F;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 relative z-10">
+      <h1 class="font-raleway font-extrabold text-white leading-tight mb-6" style="font-size: clamp(2.2rem, 5vw, 4rem);">Color the Ridgepoint Team</h1>
+      <p class="text-lg max-w-2xl leading-relaxed mb-10" style="color:rgba(255,255,255,0.75);">
+        Print a page, grab some crayons, and have fun. Bring your finished page to your next visit. We'd love to see it.
+      </p>
+      <a href="coloring-pages/ridgepoint-coloring-book.pdf" target="_blank" rel="noopener" class="inline-flex items-center justify-center bg-white font-raleway font-bold text-xs tracking-[0.22em] uppercase px-9 py-4 hover:bg-rp-warm transition-colors duration-200" style="color:#3B4A2F;">Print All Six Pages</a>
+    </div>
+  </section>
+
+  <!-- COLORING PAGES -->
+  <section class="py-20" style="background-color:#F6F6F3;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <h2 class="sr-only">Coloring pages</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white border border-rp-stone flex flex-col">
+          <a href="coloring-pages/ridgepoint-eric.pdf" target="_blank" rel="noopener" class="block p-4" aria-label="Open the Ridgepoint Eric coloring page">
+            <img src="coloring-pages/ridgepoint-eric.jpg" width="680" height="880" loading="lazy" alt="Coloring page of Dr. Eric Anderson, MD, smiling in scrubs in a clinic lined with skis" class="w-full h-auto block" />
+          </a>
+          <div class="px-6 py-5 border-t border-rp-stone flex items-center justify-between gap-4 mt-auto">
+            <div>
+              <h3 class="font-raleway font-bold text-rp-charcoal text-base">Ridgepoint Eric</h3>
+              <p class="text-xs mt-1" style="color:rgba(34,34,34,0.6);">Dr. Eric Anderson, MD</p>
+            </div>
+            <a href="coloring-pages/ridgepoint-eric.pdf" target="_blank" rel="noopener" aria-label="Open and print the Ridgepoint Eric coloring page" class="font-raleway text-xs font-bold tracking-[0.18em] uppercase text-rp-primary underline underline-offset-4 whitespace-nowrap">Print</a>
+          </div>
+        </div>
+        <div class="bg-white border border-rp-stone flex flex-col">
+          <a href="coloring-pages/ridgepoint-rob.pdf" target="_blank" rel="noopener" class="block p-4" aria-label="Open the Ridgepoint Rob coloring page">
+            <img src="coloring-pages/ridgepoint-rob.jpg" width="680" height="880" loading="lazy" alt="Coloring page of Dr. Robert Friendt, DC, smiling with arms crossed beside a framed fox picture" class="w-full h-auto block" />
+          </a>
+          <div class="px-6 py-5 border-t border-rp-stone flex items-center justify-between gap-4 mt-auto">
+            <div>
+              <h3 class="font-raleway font-bold text-rp-charcoal text-base">Ridgepoint Rob</h3>
+              <p class="text-xs mt-1" style="color:rgba(34,34,34,0.6);">Dr. Robert Friendt, DC</p>
+            </div>
+            <a href="coloring-pages/ridgepoint-rob.pdf" target="_blank" rel="noopener" aria-label="Open and print the Ridgepoint Rob coloring page" class="font-raleway text-xs font-bold tracking-[0.18em] uppercase text-rp-primary underline underline-offset-4 whitespace-nowrap">Print</a>
+          </div>
+        </div>
+        <div class="bg-white border border-rp-stone flex flex-col">
+          <a href="coloring-pages/ridgepoint-reece.pdf" target="_blank" rel="noopener" class="block p-4" aria-label="Open the Ridgepoint Reece coloring page">
+            <img src="coloring-pages/ridgepoint-reece.jpg" width="680" height="880" loading="lazy" alt="Coloring page of Reece Van Lierop, kneeling on an exercise mat beside dumbbells and an exercise ball" class="w-full h-auto block" />
+          </a>
+          <div class="px-6 py-5 border-t border-rp-stone flex items-center justify-between gap-4 mt-auto">
+            <div>
+              <h3 class="font-raleway font-bold text-rp-charcoal text-base">Ridgepoint Reece</h3>
+              <p class="text-xs mt-1" style="color:rgba(34,34,34,0.6);">Reece Van Lierop</p>
+            </div>
+            <a href="coloring-pages/ridgepoint-reece.pdf" target="_blank" rel="noopener" aria-label="Open and print the Ridgepoint Reece coloring page" class="font-raleway text-xs font-bold tracking-[0.18em] uppercase text-rp-primary underline underline-offset-4 whitespace-nowrap">Print</a>
+          </div>
+        </div>
+        <div class="bg-white border border-rp-stone flex flex-col">
+          <a href="coloring-pages/ridgepoint-marissa.pdf" target="_blank" rel="noopener" class="block p-4" aria-label="Open the Ridgepoint Marissa coloring page">
+            <img src="coloring-pages/ridgepoint-marissa.jpg" width="680" height="880" loading="lazy" alt="Coloring page of Marissa Breeze, RN, holding a shockwave therapy handpiece in the clinic" class="w-full h-auto block" />
+          </a>
+          <div class="px-6 py-5 border-t border-rp-stone flex items-center justify-between gap-4 mt-auto">
+            <div>
+              <h3 class="font-raleway font-bold text-rp-charcoal text-base">Ridgepoint Marissa</h3>
+              <p class="text-xs mt-1" style="color:rgba(34,34,34,0.6);">Marissa Breeze, RN</p>
+            </div>
+            <a href="coloring-pages/ridgepoint-marissa.pdf" target="_blank" rel="noopener" aria-label="Open and print the Ridgepoint Marissa coloring page" class="font-raleway text-xs font-bold tracking-[0.18em] uppercase text-rp-primary underline underline-offset-4 whitespace-nowrap">Print</a>
+          </div>
+        </div>
+        <div class="bg-white border border-rp-stone flex flex-col">
+          <a href="coloring-pages/ridgepoint-erin.pdf" target="_blank" rel="noopener" class="block p-4" aria-label="Open the Ridgepoint Erin coloring page">
+            <img src="coloring-pages/ridgepoint-erin.jpg" width="680" height="880" loading="lazy" alt="Coloring page of Erin Crawford, on the phone at the front desk with a corgi" class="w-full h-auto block" />
+          </a>
+          <div class="px-6 py-5 border-t border-rp-stone flex items-center justify-between gap-4 mt-auto">
+            <div>
+              <h3 class="font-raleway font-bold text-rp-charcoal text-base">Ridgepoint Erin</h3>
+              <p class="text-xs mt-1" style="color:rgba(34,34,34,0.6);">Erin Crawford</p>
+            </div>
+            <a href="coloring-pages/ridgepoint-erin.pdf" target="_blank" rel="noopener" aria-label="Open and print the Ridgepoint Erin coloring page" class="font-raleway text-xs font-bold tracking-[0.18em] uppercase text-rp-primary underline underline-offset-4 whitespace-nowrap">Print</a>
+          </div>
+        </div>
+        <div class="bg-white border border-rp-stone flex flex-col">
+          <a href="coloring-pages/ridgepoint-kristin.pdf" target="_blank" rel="noopener" class="block p-4" aria-label="Open the Ridgepoint Kristin coloring page">
+            <img src="coloring-pages/ridgepoint-kristin.jpg" width="680" height="880" loading="lazy" alt="Coloring page of Kristin Soria, on the phone at the nurses’ station" class="w-full h-auto block" />
+          </a>
+          <div class="px-6 py-5 border-t border-rp-stone flex items-center justify-between gap-4 mt-auto">
+            <div>
+              <h3 class="font-raleway font-bold text-rp-charcoal text-base">Ridgepoint Kristin</h3>
+              <p class="text-xs mt-1" style="color:rgba(34,34,34,0.6);">Kristin Soria, RN</p>
+            </div>
+            <a href="coloring-pages/ridgepoint-kristin.pdf" target="_blank" rel="noopener" aria-label="Open and print the Ridgepoint Kristin coloring page" class="font-raleway text-xs font-bold tracking-[0.18em] uppercase text-rp-primary underline underline-offset-4 whitespace-nowrap">Print</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background-color:#222222;" class="py-14">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex flex-col md:flex-row items-start justify-between gap-10 mb-10">
+        <div>
+          <a href="index.html" class="block mb-5"><img src="Ridgepoint_LogoFILES/Ridgepoint_WHITE/Ridgepoint_logoWHITE.png" alt="Ridgepoint Performance Medicine" style="height:48px; width:auto; display:block; object-fit:contain;" /></a>
+          <div class="text-xs leading-relaxed" style="color:#555;">534 E Spokane Falls Blvd<br/>Spokane, WA 99202</div>
+          <div class="text-xs mt-1" style="color:#555;">info@ridgepointmed.com</div>
+        </div>
+        <div class="flex gap-14">
+          <div>
+            <div class="font-raleway text-[10px] font-bold tracking-[0.35em] uppercase mb-4" style="color:#444;">Clinic</div>
+            <div class="flex flex-col gap-2.5">
+              <a href="services.html"       class="text-xs tracking-wide transition-colors duration-200" style="color:#555;" onmouseover="this.style.color='#F6F6F3'" onmouseout="this.style.color='#555'">Services</a>
+              <a href="why-ridgepoint.html" class="text-xs tracking-wide transition-colors duration-200" style="color:#555;" onmouseover="this.style.color='#F6F6F3'" onmouseout="this.style.color='#555'">Why Ridgepoint</a>
+              <a href="team.html"           class="text-xs tracking-wide transition-colors duration-200" style="color:#555;" onmouseover="this.style.color='#F6F6F3'" onmouseout="this.style.color='#555'">Our Team</a>
+            </div>
+          </div>
+          <div>
+            <div class="font-raleway text-[10px] font-bold tracking-[0.35em] uppercase mb-4" style="color:#444;">Resources</div>
+            <div class="flex flex-col gap-2.5">
+              <a href="for-providers.html" class="text-xs tracking-wide transition-colors duration-200" style="color:#555;" onmouseover="this.style.color='#F6F6F3'" onmouseout="this.style.color='#555'">For Providers</a>
+              <a href="for-patients.html"  class="text-xs tracking-wide transition-colors duration-200" style="color:#555;" onmouseover="this.style.color='#F6F6F3'" onmouseout="this.style.color='#555'">For Patients</a>
+              <a href="attorney-referral.html" class="text-xs tracking-wide transition-colors duration-200" style="color:#555;" onmouseover="this.style.color='#F6F6F3'" onmouseout="this.style.color='#555'">For Attorneys</a>
+              <a href="coloring-pages.html" class="text-xs tracking-wide transition-colors duration-200" style="color:#555;" onmouseover="this.style.color='#F6F6F3'" onmouseout="this.style.color='#555'">Coloring Pages</a>
+              <a href="index.html#contact" class="text-xs tracking-wide transition-colors duration-200" style="color:#555;" onmouseover="this.style.color='#F6F6F3'" onmouseout="this.style.color='#555'">Contact</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pt-8 border-t" style="border-color:#2a2a2a;">
+        <div class="text-xs" style="color:#3a3a3a;">© 2026 Ridgepoint Performance Medicine. Spokane, WA.</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
